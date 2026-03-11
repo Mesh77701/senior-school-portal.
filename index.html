@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senior School Interactive Portal - CBE Kenya</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            margin: 0;
+            background: #f0f8ff;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(90deg, #0d47a1, #42a5f5);
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            background: #1565c0;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 5px;
+        }
+        nav a:hover {
+            background: #64b5f6;
+        }
+
+        .container {
+            margin: 20px auto;
+            max-width: 1000px;
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.1);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        .tabs button {
+            flex: 1;
+            padding: 10px;
+            background: #90caf9;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 6px;
+        }
+        .tabs button.active {
+            background: #1e88e5;
+            color: #fff;
+        }
+
+        .tab-content {
+            display: none;
+            margin-top: 15px;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: #0d47a1;
+            color: #fff;
+            margin-top: 30px;
+        }
+
+        .btn-career {
+            background: #0288d1;
+            color: #fff;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .btn-career:hover {
+            background: #0277bd;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🏫 Senior School Interactive Portal</h1>
+    <p>Empowering learners under the Competency‑Based Education (CBE) Framework</p>
+</header>
+
+<nav>
+    <a href="#dashboard" onclick="showTab('dashboard')">Dashboard</a>
+    <a href="#courses" onclick="showTab('courses')">Pathways & Courses</a>
+    <a href="#assignments" onclick="showTab('assignments')">Assignments</a>
+    <a href="#career" onclick="showTab('career')">Career Guide</a>
+    <a href="#contact" onclick="showTab('contact')">Contact</a>
+</nav>
+
+<div class="container">
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="tab-content active">
+        <h2>📊 Welcome</h2>
+        <p>This portal helps senior secondary learners (Grades 10–12) navigate courses, assignments, career options, and school announcements under the Kenyan CBE system — focusing on practical skills, project learning, and learner choice. :contentReference[oaicite:1]{index=1}</p>
+        <ul>
+            <li><strong>STEM Pathway:</strong> Science, Technology, Engineering, Mathematics</li>
+            <li><strong>Social Sciences:</strong> History, Geography, Languages</li>
+            <li><strong>Arts & Sports Science:</strong> Creative arts, music, physical education</li>
+        </ul>
+    </div>
+
+    <!-- Courses -->
+    <div id="courses" class="tab-content">
+        <h2>📘 Pathways & Courses</h2>
+        <div class="tabs">
+            <button class="active" onclick="showInnerTab('stem')">STEM</button>
+            <button onclick="showInnerTab('social')">Social Sciences</button>
+            <button onclick="showInnerTab('arts')">Arts & Sports</button>
+        </div>
+
+        <div id="stem" class="inner-tab-content active">
+            <h3>🔬 STEM Subjects</h3>
+            <p>Focus on practical, hands‑on projects and real‑world problem solving. :contentReference[oaicite:2]{index=2}</p>
+            <ul>
+                <li>Biology & Chemistry</li>
+                <li>Physics & Mathematics</li>
+                <li>Computer Science</li>
+                <li>Aviation & Technical Studies</li>
+            </ul>
+        </div>
+
+        <div id="social" class="inner-tab-content">
+            <h3>📚 Social Sciences</h3>
+            <ul>
+                <li>History & Citizenship</li>
+                <li>Geography</li>
+                <li>Languages & Communication</li>
+                <li>Business Studies & Economics</li>
+            </ul>
+        </div>
+
+        <div id="arts" class="inner-tab-content">
+            <h3>🎨 Arts & Sports Science</h3>
+            <ul>
+                <li>Music & Dance</li>
+                <li>Fine Arts & Theatre</li>
+                <li>Physical Education & Recreation</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Assignments -->
+    <div id="assignments" class="tab-content">
+        <h2>📝 Current Assignments</h2>
+        <ul>
+            <li>STEM Project: Build a simple robot — due 20th March</li>
+            <li>Social Science Essay: Community Service Report — due 22nd March</li>
+            <li>Arts Portfolio: Creative Arts Showcase — due 25th March</li>
+        </ul>
+    </div>
+
+    <!-- Career Guide -->
+    <div id="career" class="tab-content">
+        <h2>🎯 Career Path Suggestions</h2>
+        <p>Select a pathway you’re interested in to see related careers:</p>
+
+        <button class="btn-career" onclick="alert('Engineering, Medicine, IT, Environmental Science')">STEM Careers</button>
+        <button class="btn-career" onclick="alert('Law, Journalism, Education, Public Admin')">Social Sciences Careers</button>
+        <button class="btn-career" onclick="alert('Design, Sports Coaching, Performing Arts')">Arts & Sports Careers</button>
+    </div>
+
+    <!-- Contact -->
+    <div id="contact" class="tab-content">
+        <h2>📬 Contact Teachers / Support</h2>
+        <form onsubmit="alert('Message sent!'); return false;">
+            <label>Your Name:</label><br>
+            <input type="text" required><br><br>
+            <label>Your Email:</label><br>
+            <input type="email" required><br><br>
+            <label>Message:</label><br>
+            <textarea rows="5" required></textarea><br><br>
+            <button type="submit">Send</button>
+        </form>
+    </div>
+
+</div>
+
+<footer>
+    &copy; 2026 Senior School Portal | CBE Kenya
+</footer>
+
+<script>
+    function showTab(id) {
+        document.querySelectorAll('.tab-content').forEach(tab => {
+            tab.classList.remove('active');
+        });
+        document.getElementById(id).classList.add('active');
+    }
+    function showInnerTab(name) {
+        document.querySelectorAll('.inner-tab-content').forEach(c => c.classList.remove('active'));
+        document.getElementById(name).classList.add('active');
+        document.querySelectorAll('.tabs button').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        event.target.classList.add('active');
+    }
+</script>
+
+</body>
+</html>
